@@ -1,0 +1,13 @@
+#Виртуальное окружение
+venv/
+.venv/
+
+#Кэш python
+**/__pycache__/
+*.pyc
+
+#Кэш тестов
+.pytest_cache/
+
+#Настройки VS code
+.vscode/
