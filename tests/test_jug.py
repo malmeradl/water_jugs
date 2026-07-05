@@ -4,7 +4,7 @@ from open_system_oop.jug import Jug
 
 
 # тест наполнения емкости
-def test_fill():
+def test_full():
     jug1 = Jug(3)
     jug1.fill()
     assert jug1.current_volume == 3
@@ -18,7 +18,7 @@ def test_empty():
     assert jug1.current_volume == 0
 
 
-# тсет переливания
+# тест переливания
 @pytest.mark.parametrize(
     "volume_jug_from, is_fill_j_f, volume_jug_to, is_fill_j_t, exp_water_j_f, exp_water_j_t",
     [  # из полного(3) в пустой(5)

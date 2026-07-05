@@ -4,7 +4,7 @@ from open_system_oop.jug import Jug
 
 
 class OpenSystemJugSolver:
-    """класс решает задачу с открытой системой(бесконечным источником) и 2 емкостями методами ооп"""
+    """класс решает задачу с открытой системой(бесконечным источником) и 2 емкостями симуляцией"""
 
     def __init__(self, jug_volume1, jug_volume2) -> None:
         # проверка обьемы кувшинов > 0
@@ -38,34 +38,33 @@ class OpenSystemJugSolver:
 
         # проверяем возможно ли решить задачу
         self._is_possible(target_volume)
-        # счетчик действий
-        logi = []
-        jug_1 = self.jug_1
-        jug_2 = self.jug_2
+        # записываем действия
+        instruction = []
+
         # цикл идет пока в одной из емкостей не будет достигнут целевой обьем
         while (
-            jug_1.current_volume != target_volume
-            and jug_2.current_volume != target_volume
+            self.jug_1.current_volume != target_volume
+            and self.jug_2.current_volume != target_volume
         ):
             # если емкость1 пуста, наполняем
-            if jug_1.is_empty():
-                jug_1.fill()
-                message = f"Наполняем емкость1. емкость1: {jug_1}   емкость2: {jug_2}"
-                logi.append(message)
+            if self.jug_1.is_empty():
+                self.jug_1.fill()
+                message = f"Наполняем емкость1. емкость1: {self.jug_1}   емкость2: {self.jug_2}"
+                instruction.append(message)
 
             # проверяем сразу после наполнения, на случай, если цель равна обьему емкости1
-            if jug_1.current_volume == target_volume:
+            if self.jug_1.current_volume == target_volume:
                 break
 
             # если емкость2 полная, выливаем
-            if jug_2.is_fill():
-                jug_2.empty()
-                message = f"Опустошаем емкость2. емкость1: {jug_1}   емкость2: {jug_2}"
-                logi.append(message)
+            if self.jug_2.is_full():
+                self.jug_2.empty()
+                message = f"Опустошаем емкость2. емкость1: {self.jug_1}   емкость2: {self.jug_2}"
+                instruction.append(message)
 
             # переливаем из большей емкости в меньшую
-            jug_1.pour_to(jug_2)
-            message = f"Переливаем жидкость. емкость1: {jug_1}   емкость2: {jug_2}"
-            logi.append(message)
+            self.jug_1.pour_to(self.jug_2)
+            message = f"Переливаем жидкость. емкость1: {self.jug_1}   емкость2: {self.jug_2}"
+            instruction.append(message)
         # возвращает список действий для достижения целевого обьема
-        return logi
+        return instruction

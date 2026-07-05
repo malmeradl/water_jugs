@@ -15,7 +15,7 @@ class Jug:
         """функция опустошает емкость"""
         self.current_volume = 0
 
-    def is_fill(self) -> bool:
+    def is_full(self) -> bool:
         """функция вернет true, если емкость наполнена"""
         return self.current_volume == self.volume
 
@@ -27,7 +27,7 @@ class Jug:
         """функция переопределяет вывод емкости"""
         return f"{self.current_volume} / {self.volume} л."
 
-    def pour_to(self, other_jug: Jug) -> None:
+    def pour_to(self, other_jug: "Jug") -> None:
         """функция переливает из данной емкости в другую столько жидкости,
         сколько нужно, до заполнения другой, либо сколько есть в данной"""
         

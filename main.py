@@ -1,47 +1,35 @@
-from open_system_oop.open_system import OpenSystemJugSolver
 from closed_system_graph.closed_system import ClosedSystemJugSolver
-
-# o = OpenSystemJugSolver(7, 8)
-# u = o.solve(4)
-
-# print(*u, sep="\n")
-import networkx as nx
-import matplotlib.pyplot as plt
-from collections import deque
-
-closed_sys = ClosedSystemJugSolver(7, 4, 2)
-# заполнена только первая(большая) емкость
-start_state = (closed_sys.volumes[0], 0, 0)
-# множество, чтобы избежать повторений
-history = set()
-history.add(start_state)
-# создаем очередь для последовательного разбора точек
-queue_jug_state = deque()
-# добавляем начальное состояние
-queue_jug_state.append(start_state)
-
-# граф(направленный, тк переливания необратимы)
-G = nx.DiGraph()
+from open_system_oop.open_system import OpenSystemJugSolver
 
 
-while queue_jug_state:
-    #берем первую точку в очереди, удаляем ее оттуда
-    node = queue_jug_state.popleft()
-    #считаем все возможные переливания для нее
-    next_nods = closed_sys.get_next_jug_status(node)
+def run_closed_system_demo():
+    print("=== ДЕМОНСТРАЦИЯ: ЗАКРЫТАЯ СИСТЕМА (3 КУВШИНА, ГРАФ + BFS) ===")
     
+    # Инициализируем систему кувшинами объемом 7, 5 и 3 литра
+    # Логика класса автоматически отсортирует их по убыванию
+    solver = ClosedSystemJugSolver(3, 7, 5)
+    target = 4
 
-    for i in next_nods:
-        if i not in history:
-            print(node,i)
-            
-            queue_jug_state.append(i) 
-            G.add_node(start_state)   
-            G.add_edge(node,i) 
-    history.add(node)
-
+    print(f"Задача: получить {target} л. в кувшинах с объёмами {solver.volumes}")
     
+    # Если хочешь увидеть всплывающее окно с графом, 
+    # измени вызов на: solver.get_solve_str(target, visualize=True)
+    instructions = solver.get_solve_str(target)
+    print(*instructions, sep="\n")
 
 
-nx.draw(G, with_labels=True)
-plt.show()
+def run_open_system_demo():
+    print("\n=== ДЕМОНСТРАЦИЯ: ОТКРЫТАЯ СИСТЕМА (2 КУВШИНА + ИСТОЧНИК) ===")
+    
+    # Создаем решатель для кувшинов 5 и 4 литра
+    open_solver = OpenSystemJugSolver(5, 4)
+    target = 3
+
+    print(f"Задача: получить {target} л. с помощью кувшинов {open_solver.jug_1.volume}л и {open_solver.jug_2.volume}л")
+    instructions = open_solver.solve(target)
+    print(*instructions, sep="\n")
+
+
+if __name__ == "__main__":
+    run_closed_system_demo()
+    run_open_system_demo()
