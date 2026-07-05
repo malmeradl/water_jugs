@@ -28,11 +28,12 @@
 - [Pytest](https://docs.pytest.org/) — для запуска тестов.
 
 Установка зависимостей:
-'''bash
-`pip install networkx matplotlib pytest
+```bash
+pip install networkx matplotlib pytest
+```
 
 ## Структура проекта 
-'''text
+```text
 ├── closed_system_graph/
 │   ├── __init__.py
 │   └── closed_system.py     # Класс ClosedSystemJugSolver (логика графа и BFS)
@@ -45,4 +46,4 @@
 │   ├── test_jug.py          # Тесты для базового класса кувшина
 │   └── test_open_system.py  # Тесты симуляции открытой системы
 └── main.py                  # Точка входа для демонстрации примеров
-'''
+```
